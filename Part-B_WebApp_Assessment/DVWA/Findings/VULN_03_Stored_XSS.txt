@@ -1,0 +1,33 @@
+Vulnerability: Stored Cross-Site Scripting (XSS)
+
+Severity: High
+
+OWASP Category:
+A03:2021 – Injection
+
+Affected Module:
+DVWA - Stored XSS
+
+Payload Used:
+<script>alert('Stored XSS')</script>
+
+Description:
+The application stores malicious user input and later renders it without sanitization. The payload executes whenever another user visits the affected page.
+
+Evidence:
+The malicious script was successfully stored and executed when the page was reloaded.
+
+Impact:
+- Persistent client-side compromise
+- Session theft
+- Credential harvesting
+- Distribution of malicious content
+
+Remediation:
+- Sanitize user input before storage
+- Encode output before rendering
+- Implement CSP
+- Perform secure input validation
+
+Risk Rating:
+High

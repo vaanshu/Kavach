@@ -1,0 +1,25 @@
+A01 – Broken Access Control (IDOR Risk)
+
+The Juice Shop API exposes internal basket identifiers within client-side requests and responses. During testing, the application returned BasketId and associated object information through the BasketItems API endpoint.
+
+Request Evidence
+{
+  "ProductId": 1,
+  "BasketId": "6",
+  "quantity": 1
+}
+
+
+Response Evidence
+{
+  "id": 9,
+  "ProductId": 1,
+  "BasketId": "6",
+  "quantity": 1
+}
+
+Underlying Cause - The application relies on predictable object identifiers exposed to the client. If authorization checks are not consistently enforced, an attacker may modify object identifiers to access resources belonging to other users.
+
+Business Impact - An attacker could potentially access, modify, or view another customer's basket, order information, or account-related data, resulting in unauthorized disclosure of customer information.
+
+Remediation - Implement server-side authorization checks for every object access request. Use indirect object references or validate resource ownership before returning data.

@@ -1,0 +1,30 @@
+Finding Name:
+Unsafe Subprocess Execution
+
+Tool:
+Semgrep Community Edition
+
+Rule:
+python.lang.security.audit.subprocess-shell-true
+
+Severity:
+High
+
+Vulnerable Code:
+subprocess.call(user, shell=True)
+
+Issue:
+The application executes user-controlled input through a shell process. Using shell=True increases the risk of command injection and arbitrary command execution.
+
+Evidence:
+Semgrep identified the insecure subprocess invocation and flagged it as a blocking finding.
+
+Remediation:
+Replaced subprocess.call(user, shell=True) with subprocess.run([user], shell=False).
+
+Result:
+Before Fix: 1 Finding
+After Fix: 0 Findings
+
+Status:
+Resolved

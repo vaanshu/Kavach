@@ -1,0 +1,33 @@
+Vulnerability: SQL Injection
+
+Severity: High
+
+OWASP Category:
+A03:2021 – Injection
+
+Affected Module:
+DVWA - SQL Injection
+
+Payload Used:
+1' OR '1'='1
+
+Description:
+The application fails to properly sanitize user input before incorporating it into SQL queries. By injecting malicious SQL syntax, the attacker can alter query logic.
+
+Evidence:
+The payload returned multiple user records instead of a single user record, demonstrating successful manipulation of the SQL query.
+
+Impact:
+- Unauthorized access to sensitive database records
+- Authentication bypass
+- Data modification or deletion
+- Complete database compromise
+
+Remediation:
+- Use parameterized queries (Prepared Statements)
+- Implement input validation
+- Apply least-privilege database permissions
+- Use ORM frameworks where possible
+
+Risk Rating:
+High

@@ -1,0 +1,33 @@
+Vulnerability: Reflected Cross-Site Scripting (XSS)
+
+Severity: Medium
+
+OWASP Category:
+A03:2021 – Injection
+
+Affected Module:
+DVWA - Reflected XSS
+
+Payload Used:
+<script>alert('XSS')</script>
+
+Description:
+The application reflects user-supplied input back to the browser without proper output encoding, allowing execution of arbitrary JavaScript.
+
+Evidence:
+The injected JavaScript executed successfully and displayed a browser alert dialog.
+
+Impact:
+- Session hijacking
+- Credential theft
+- Browser-based attacks
+- User impersonation
+
+Remediation:
+- Perform output encoding
+- Validate user input
+- Implement Content Security Policy (CSP)
+- Use secure development frameworks
+
+Risk Rating:
+Medium

@@ -1,0 +1,33 @@
+Vulnerability: Local File Inclusion (LFI)
+
+Severity: High
+
+OWASP Category:
+A05:2021 – Security Misconfiguration
+
+Affected Module:
+DVWA - File Inclusion
+
+Payload Used:
+/etc/passwd
+
+Description:
+The application allows user-controlled file paths to be included and displayed. Attackers can access sensitive files stored on the server.
+
+Evidence:
+The contents of /etc/passwd were successfully displayed, revealing system accounts such as root, www-data, and mysql.
+
+Impact:
+- Disclosure of sensitive files
+- Information gathering
+- Credential exposure
+- Potential escalation to Remote Code Execution
+
+Remediation:
+- Use file allowlists
+- Restrict file inclusion paths
+- Validate user-supplied filenames
+- Disable unsafe include functionality
+
+Risk Rating:
+High

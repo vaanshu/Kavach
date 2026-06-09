@@ -1,0 +1,19 @@
+Type,Indicator,Context,Confidence,Evidence
+IP Address,5.252.153.241,External server used to host PowerShell payloads and malware components,HIGH,HTTP GET requests from 10.1.17.215
+Internal Host,10.1.17.215,Infected workstation initiating malicious outbound communications,HIGH,Primary source of malware downloads
+Internal Host,10.1.17.2,Internal system observed during network communications,MEDIUM,Internal traffic analysis
+Hostname,DESKTOP-L8C5GSJ.bluemoontuesday.com,Internal Windows host identified in network traffic,HIGH,DNS / Hostname resolution activity
+Hostname,WIN-GSH54QLW48D.bluemoontuesday.com,Internal Windows host identified in network traffic,HIGH,DNS / Hostname resolution activity
+File Name,pas.ps1,Obfuscated PowerShell downloader script,HIGH,Extracted from HTTP stream
+File Name,29842.ps1,Obfuscated PowerShell downloader script,HIGH,Extracted from HTTP stream
+File Name,TeamViewer.exe,Remote access application downloaded by malware,MEDIUM,HTTP file transfer
+File Name,TV.dll,Malicious DLL associated with TeamViewer abuse,HIGH,HTTP file transfer + VirusTotal detection
+File Name,TeamViewer.lnk,Startup shortcut used for persistence,HIGH,Malware behavior analysis
+SHA256,A833F27C2BB4CAD31344E70386C44B5C221F031D7CD2F2A6B8601919E790161E,Hash of pas.ps1,HIGH,Calculated from extracted file
+SHA256,B8CE40900788EA26B9E4C9AF7EFAB533E8D39ED1370DA09B93FCF72A16750DED,Hash of 29842.ps1,HIGH,Calculated from extracted file
+SHA256,904280F20D697D876AB90A1B74C0F22A83B859E8B0519CB411FDA26F1642F53E,Hash of TeamViewer.exe,MEDIUM,File extraction analysis
+SHA256,3448DA03808F24568E6181011F8521C0713EA6160EFD05BFF20C43B091FF59F7,Hash of TV.dll,HIGH,VirusTotal detection (45/70 vendors)
+Technique,PowerShell DownloadString,Used to retrieve commands from remote server,HIGH,Recovered PowerShell code
+Technique,PowerShell DownloadFile,Used to download additional payloads,HIGH,Script behavior analysis
+Technique,Persistence via Startup Folder,Malware configured automatic execution at startup,HIGH,TeamViewer.lnk artifact
+Technique,DLL Side Loading,Malicious DLL loaded alongside legitimate application,HIGH,TV.dll analysis

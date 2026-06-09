@@ -1,0 +1,34 @@
+Vulnerability: Command Injection
+
+Severity: Critical
+
+OWASP Category:
+A03:2021 – Injection
+
+Affected Module:
+DVWA - Command Injection
+
+Payload Used:
+127.0.0.1 && whoami
+
+Description:
+The application passes user-controlled input directly into operating system commands without validation.
+
+Evidence:
+The application executed the additional command and returned the current system user.
+
+Impact:
+- Remote Code Execution (RCE)
+- Full server compromise
+- Data theft
+- Privilege escalation
+- Lateral movement
+
+Remediation:
+- Avoid shell execution functions
+- Use parameterized APIs
+- Validate and sanitize all input
+- Run applications with least privilege
+
+Risk Rating:
+Critical

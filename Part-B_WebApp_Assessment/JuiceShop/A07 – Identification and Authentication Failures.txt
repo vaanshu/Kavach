@@ -1,0 +1,7 @@
+A07 – Identification and Authentication Failures
+
+Evidence - The application permits repeated authentication attempts without account lockout or visible rate limiting controls.
+
+Business Impact - An attacker could perform password spraying or credential stuffing attacks against employee and customer accounts.
+
+Remediation - Implement account lockout thresholds, MFA, adaptive authentication, and rate limiting controls.

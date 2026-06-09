@@ -1,0 +1,24 @@
+Executive Summary
+
+A web application security assessment was conducted against DVWA (Damn Vulnerable Web Application) deployed using Docker.
+
+Five vulnerabilities were successfully identified and validated:
+
+1. SQL Injection
+2. Reflected Cross-Site Scripting (XSS)
+3. Stored Cross-Site Scripting (XSS)
+4. Command Injection
+5. Local File Inclusion (LFI)
+
+The assessment demonstrated multiple critical weaknesses that could allow attackers to gain unauthorized access, execute arbitrary commands, steal sensitive information, and compromise system integrity.
+
+Recommendations include:
+- Secure coding practices
+- Input validation
+- Output encoding
+- Parameterized database queries
+- Principle of least privilege
+- Regular security testing and code review
+
+Overall Risk Rating:
+High
